@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ตะลุยดาวคณิต-ฟิสิกส์</title>
+<meta name="claude:search" content="เกมเว็บฝึกคณิตศาสตร์และฟิสิกส์ ม.ปลาย ธีมสีฟ้าแนวอวกาศ เลือกด่านง่ายหรือยาก สู้บอสแบบไม่มีสูตร และเล่นโหมดไม่รู้จบ">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e3f2ff;--card:#fff;--ink:#0b2a55;--blue:#1769e0;--sky:#bfe0ff;--ok:#0b7a53;--no:#c22e4e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#071a38;--card:#10294f;--ink:#e8f3ff;--blue:#3f8cf5;--sky:#1d4278;--ok:#4fe0a8;--no:#ff7d98}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#071a38;--card:#10294f;--ink:#e8f3ff;--blue:#3f8cf5;--sky:#1d4278;--ok:#4fe0a8;--no:#ff7d98}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Mitr,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:2rem;line-height:1.35;margin:8px 0}h2{font-size:1.3rem;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--sky);border-bottom-width:5px;border-radius:16px;padding:10px 14px;cursor:pointer}
+button:active{transform:translateY(3px);border-bottom-width:2px}
+button:focus-visible{outline:3px solid var(--blue)}
+.go{background:var(--blue);border-color:var(--sky);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.planet{text-align:left}.planet b{font-size:2rem;display:block}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.spell{background:var(--sky);border:2px dashed var(--blue);border-radius:14px;padding:10px;text-align:center;font-size:1.15rem}
+.q{font-size:1.15rem;margin:14px 0}
+.bar{height:14px;background:var(--sky);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.foe{font-size:3.2rem;text-align:center}
+.hit{animation:s .4s}@keyframes s{25%{transform:translateX(-14px) rotate(-12deg)}75%{transform:translateX(14px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.hit{animation:none}}
+.ans button.right{border-color:var(--ok);color:var(--ok)}.ans button.wrong{border-color:var(--no);color:var(--no)}
+body{background-image:radial-gradient(var(--blue) 1.5px,transparent 2px),radial-gradient(var(--sky) 2.5px,transparent 3px);background-size:53px 67px,97px 89px;min-height:100vh}
+.logo{text-align:center;font-size:2.3rem;color:#fff;background:linear-gradient(#2b8cff,#0b3f99);border-radius:24px;padding:14px;border-bottom:8px solid #072a6b;text-shadow:0 4px #072a6b}
+.hud{background:var(--card);border:3px solid var(--blue);border-radius:18px;padding:8px 14px;margin:10px 0}
+.map{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.node{display:flex;flex-direction:column;align-items:center;transform:translateX(-80px)}.node:nth-child(even){transform:translateX(80px)}
+.node+.node:before{content:'✦ ✦ ✦';color:var(--blue);margin:2px}
+.planet{width:100px;height:100px;border-radius:50%;font-size:2.8rem;text-align:center;background:radial-gradient(circle at 30% 30%,#8fd0ff,#1769e0 60%,#09347f);border:4px solid #fff;box-shadow:0 0 22px #3f9dff}
+.node span{background:var(--card);border-radius:10px;padding:2px 10px;text-align:center;max-width:190px}
+.stage{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:190px;padding:14px;margin-top:10px;border-radius:22px;border:4px solid #2b8cff;color:#fff;overflow:hidden;background:radial-gradient(#fff 1px,transparent 2px) 0 0/41px 37px,linear-gradient(#051436 60%,#12468f 85%,#2b6fc4)}
+.unit{width:40%;text-align:center}.unit b{display:block;font-size:4rem;line-height:1.4;animation:f 2s ease-in-out infinite}.unit .bar{background:#31466f;border:2px solid #fff}.unit .bar i{background:#4fe0a8}
+@keyframes f{50%{transform:translateY(-10px)}}
+.shot,.dmg{position:absolute;bottom:70px;font-size:2rem;pointer-events:none}
+.shot{left:25%;animation:go .5s forwards}.shot.back{animation-name:back}
+@keyframes go{to{left:72%;opacity:0}}@keyframes back{from{left:70%}to{left:18%;opacity:0}}
+.dmg{bottom:110px;font-weight:600;color:#ffe36b;animation:up 1s forwards}@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.ans button{background:var(--blue);color:#fff;border-color:#8fc5ff;font-size:1.15rem;min-height:64px}.ans button.right{background:#0b7a53;color:#fff}.ans button.wrong{background:#c22e4e;color:#fff}.ans button:disabled:not(.right):not(.wrong){opacity:.4}
+.skill{width:100%;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.unit b,.shot,.dmg{animation:none}.shot{display:none}}
+:root:root:root{color-scheme:dark;--bg:#030a1f;--card:rgba(14,34,74,.9);--ink:#e8f3ff;--blue:#2f7fe8;--sky:#23498a;--ok:#4fe0a8;--no:#ff7d98}
+html{background:#030a1f}
+body{background:transparent}
+body::before,body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(circle at 88% 12%,#bfe4ff 0 14px,#3a8ae0 30px,#123a80 46px,transparent 48px),radial-gradient(ellipse at 15% 25%,rgba(70,90,230,.45),transparent 55%),radial-gradient(ellipse at 85% 75%,rgba(20,160,220,.35),transparent 55%),linear-gradient(#030a1f,#07163d 60%,#0b2458)}
+body::after{background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#9fd0ff 1.5px,transparent 2.5px),radial-gradient(#fff 2px,transparent 3px);background-size:61px 73px,113px 97px,211px 189px;background-position:0 0,30px 50px,90px 20px;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],N=n=>Math.round(n*100)/100,S=n=>n<0?'− '+-n:'+ '+n;
+const gcd=(a,b)=>b?gcd(b,a%b):a,F=(a,b)=>{const g=gcd(a,b);return b/g==1?''+a/g:a/g+'/'+b/g};
+const C=(n,k)=>k?C(n-1,k-1)*n/k:1;
+const TV=['1/2','√2/2','√3/2','√3/3','1','√3','−1/2','−√2/2','−√3/2','−√3/3','−1','−√3'];
+const T={sin:{30:0,45:1,60:2,120:2,135:1,150:0,210:6,225:7,240:8,300:8,315:7,330:6},cos:{30:2,45:1,60:0,120:6,135:7,150:8,210:8,225:7,240:6,300:0,315:1,330:2},tan:{30:3,45:4,60:5,120:11,135:10,150:9,210:3,225:4,240:5,300:11,315:10,330:9}};
+const trig=h=>{const f=P(['sin','cos','tan']),d=P(Object.keys(T[f]).filter(x=>h?x>90:x<90));return[`${f} ${d}° มีค่าเท่าใด`,TV[T[f][d]],'ใช้มุมอ้างอิงและเครื่องหมายตามจตุภาค',TV]};
+// หัวข้อ: [ชื่อ, สูตร, โจทย์ง่าย, โจทย์ยาก] โจทย์คืน [คำถาม, คำตอบ, เฉลย, ตัวเลือกสำรอง]
+const CH=[
+['ค','🧺','เซต',[
+['จำนวนสมาชิกของเซต','n(A∪B) = n(A) + n(B) − n(A∩B)',()=>{const c=R(2,8),a=c+R(3,15),b=c+R(3,15);return[`n(A)=${a}, n(B)=${b}, n(A∩B)=${c} จงหา n(A∪B)`,a+b-c,`${a}+${b}−${c}`]},()=>{const c=R(3,9),a=c+R(8,20),b=c+R(8,20),x=R(3,12),u=a+b-c+x;return[`นักเรียน ${u} คน ชอบคณิต ${a} คน ชอบฟิสิกส์ ${b} คน ชอบทั้งสอง ${c} คน มีกี่คนไม่ชอบทั้งสองวิชา`,x,`${u} − (${a}+${b}−${c})`]}],
+['สับเซต','จำนวนสับเซต = 2ⁿ',()=>{const n=R(2,7);return[`เซตที่มีสมาชิก ${n} ตัว มีสับเซตกี่เซต`,2**n,`2^${n}`]},()=>{const n=R(5,9),k=R(1,3);return[`A มีสมาชิก ${n} ตัว มีสับเซตของ A กี่เซตที่ต้องมีสมาชิกที่กำหนดไว้ ${k} ตัว`,2**(n-k),`เลือกอิสระจากที่เหลือ 2^${n-k}`]}]]],
+['ค','📈','ฟังก์ชัน',[
+['ค่าของฟังก์ชัน','(f∘g)(x) = f(g(x))',()=>{const a=R(2,6),b=R(-9,9),x=R(-5,8);return[`f(x) = ${a}x ${S(b)} จงหา f(${x})`,a*x+b,`${a}(${x}) ${S(b)}`]},()=>{const a=R(2,5),b=R(1,8),c=R(1,6),x=R(1,5);return[`f(x) = ${a}x + ${b} และ g(x) = x² − ${c} จงหา (f∘g)(${x})`,a*(x*x-c)+b,`g(${x})=${x*x-c} แล้วแทนใน f`]}],
+['ฟังก์ชันกำลังสอง','ผลบวกราก = −b/a ,  จุดยอดที่ x = −b/2a',()=>{const p=R(1,9),q=R(1,9);return[`ผลบวกของรากสมการ x² − ${p+q}x + ${p*q} = 0`,p+q,`−b/a = ${p+q}`]},()=>{const h=R(2,7),c=R(1,30);return[`ค่าต่ำสุดของ f(x) = x² − ${2*h}x + ${c}`,c-h*h,`แทน x=${h}`]}]]],
+['ค','🚀','เอกซ์โพเนนเชียลและลอการิทึม',[
+['เลขยกกำลัง','aᵐ·aⁿ = aᵐ⁺ⁿ ,  aᵐ/aⁿ = aᵐ⁻ⁿ',()=>{const a=R(3,9),b=R(2,8),c=R(1,6);return[`2^${a} · 2^${b} ÷ 2^${c} = 2^k จงหา k`,a+b-c,`${a}+${b}−${c}`]},()=>{const b=P([2,3,5]),x=R(1,6),m=R(2,4),n=R(1,5);return[`แก้สมการ ${b}^(${m}x + ${n}) = ${b}^${m*x+n}`.replace(`= ${b}^${m*x+n}`,`= ${b**2}^${(m*x+n)/2}`),x,`ฐาน ${b}: ${m}x+${n} = ${m*x+n}`]}],
+['ลอการิทึม','log_b(bⁿ) = n ,  log x = n  ⇔  x = bⁿ',()=>{const b=P([2,3,5,10]),n=R(2,5);return[`log ฐาน ${b} ของ ${b**n}`,n,`${b}^${n} = ${b**n}`]},()=>{const b=P([2,3]),n=R(2,5),k=R(1,20);return[`ถ้า log ฐาน ${b} ของ (x − ${k}) = ${n} จงหา x`,b**n+k,`x = ${b}^${n} + ${k}`]}]]],
+['ค','📐','ตรีโกณมิติ',[
+['ค่าของฟังก์ชันตรีโกณ','sin = ข้าม/ฉาก , cos = ชิด/ฉาก , tan = ข้าม/ชิด',()=>trig(0),()=>trig(1)],
+['ด้านของสามเหลี่ยม','c² = a² + b² − 2ab cos C',()=>{const[a,b,c]=P([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25]]);return[`สามเหลี่ยมมุมฉาก ด้านประกอบมุมฉาก ${a} และ ${b} ด้านตรงข้ามมุมฉากยาวเท่าใด`,c,`√(${a}²+${b}²)`]},()=>{const a=R(3,9),b=R(3,9),d=P([60,120]),s=d==60?-1:1;return[`a=${a}, b=${b}, มุม C=${d}° จงหา c²`,a*a+b*b+s*a*b,`cos ${d}° = ${d==60?'1/2':'−1/2'}`]}]]],
+['ค','🪜','ลำดับและอนุกรม',[
+['เลขคณิต','aₙ = a₁ + (n−1)d ,  Sₙ = n/2 (2a₁ + (n−1)d)',()=>{const a=R(1,9),d=R(2,7),n=R(8,20);return[`a₁=${a}, d=${d} จงหาพจน์ที่ ${n}`,a+(n-1)*d,`${a}+${n-1}×${d}`]},()=>{const a=R(1,9),d=R(2,6),n=R(10,20);return[`ผลบวก ${n} พจน์แรกของ ${a}, ${a+d}, ${a+2*d}, …`,n*(2*a+(n-1)*d)/2,`n=${n}, d=${d}`]}],
+['เรขาคณิต','aₙ = a₁rⁿ⁻¹ ,  S∞ = a₁/(1−r)',()=>{const a=R(1,5),r=P([2,3]),n=R(4,6);return[`a₁=${a}, r=${r} จงหาพจน์ที่ ${n}`,a*r**(n-1),`${a}×${r}^${n-1}`]},()=>{const[r,m]=P([['1/2',2],['1/3',1.5],['2/3',3],['3/4',4]]),a=R(2,20)*2;return[`ผลบวกอนุกรมอนันต์ a₁=${a}, r=${r}`,a*m,`${a}/(1−${r})`]}]]],
+['ค','🎲','การนับและความน่าจะเป็น',[
+['หลักการนับ','C(n,r) = n! / (r!(n−r)!)',()=>{const a=R(3,8),b=R(3,8),c=R(2,4);return[`มีเสื้อ ${a} ตัว กางเกง ${b} ตัว รองเท้า ${c} คู่ แต่งตัวได้กี่แบบ`,a*b*c,`${a}×${b}×${c}`]},()=>{const n=R(6,11),k=R(2,4);return[`เลือกตัวแทน ${k} คนจาก ${n} คน ได้กี่วิธี`,C(n,k),`C(${n},${k})`]}],
+['ความน่าจะเป็น','P(E) = n(E) / n(S)',()=>{const r=R(2,7),b=R(2,7);return[`ลูกบอลแดง ${r} น้ำเงิน ${b} สุ่ม 1 ลูก โอกาสได้สีแดง`,F(r,r+b),`${r}/${r+b}`,[F(b,r+b),F(r,b),F(1,r),F(r,r+b+1),F(1,r+b)]]},()=>{const r=R(3,7),b=R(2,6),t=r+b;return[`ลูกบอลแดง ${r} น้ำเงิน ${b} หยิบ 2 ลูกไม่ใส่คืน โอกาสได้สีแดงทั้งคู่`,F(r*(r-1),t*(t-1)),`${r}/${t} × ${r-1}/${t-1}`,[F(r*r,t*t),F(r,t),F(r-1,t-1),F(b*(b-1),t*(t-1)),F(1,t)]]}]]],
+['ค','♾️','แคลคูลัส',[
+['อนุพันธ์','d/dx (xⁿ) = n·xⁿ⁻¹',()=>{const a=R(2,6),n=R(2,4),x=R(1,3);return[`f(x) = ${a}x^${n} จงหา f′(${x})`,a*n*x**(n-1),`f′(x) = ${a*n}x^${n-1}`]},()=>{const a=R(1,4),b=R(2,6),c=R(1,9),x=R(1,4);return[`ความชันเส้นสัมผัส y = ${a}x³ − ${b}x² + ${c}x ที่ x = ${x}`,3*a*x*x-2*b*x+c,`y′ = ${3*a}x² − ${2*b}x + ${c}`]}],
+['ปริพันธ์','∫xⁿ dx = xⁿ⁺¹/(n+1) + C',()=>{const a=R(1,6),k=R(2,6);return[`∫ จาก 0 ถึง ${k} ของ ${2*a}x dx`,a*k*k,`${a}x² ที่ x=${k}`]},()=>{const b=R(1,6),k=R(2,5);return[`∫ จาก 0 ถึง ${k} ของ (3x² + ${2*b}x) dx`,k**3+b*k*k,`x³ + ${b}x²`]}]]],
+['ฟ','🏎️','การเคลื่อนที่แนวตรง',[
+['ความเร่งคงตัว','v = u + at ,  s = ut + ½at²',()=>{const u=R(0,15),a=R(2,6),t=R(2,9);return[`ความเร็วต้น ${u} m/s ความเร่ง ${a} m/s² ผ่านไป ${t} s ความเร็วเป็นกี่ m/s`,u+a*t,`${u}+${a}×${t}`]},()=>{const u=R(2,15),a=R(1,4)*2,t=R(3,9);return[`ความเร็วต้น ${u} m/s ความเร่ง ${a} m/s² เวลา ${t} s เคลื่อนที่ได้กี่เมตร`,u*t+a*t*t/2,`${u}×${t} + ½×${a}×${t}²`]}],
+['การตกอย่างเสรี','h = ½gt² ,  H = u²/2g  (g = 10 m/s²)',()=>{const t=R(2,8);return[`ปล่อยหินจากหยุดนิ่ง ${t} s ตกได้กี่เมตร (g=10)`,5*t*t,`½×10×${t}²`]},()=>{const u=R(2,6)*10;return[`โยนลูกบอลขึ้นด้วยความเร็ว ${u} m/s ขึ้นได้สูงสุดกี่เมตร (g=10)`,u*u/20,`${u}²/20`]}]]],
+['ฟ','💪','แรงและกฎการเคลื่อนที่',[
+['กฎข้อสองของนิวตัน','ΣF = ma ,  f = μN',()=>{const m=R(2,20),a=R(2,8);return[`มวล ${m} kg มีความเร่ง ${a} m/s² แรงลัพธ์กี่ N`,m*a,`${m}×${a}`]},()=>{const m=R(2,10),a=R(2,6),mu=P([.2,.3,.5]),f=N(m*a+mu*m*10);return[`ดึงกล่อง ${m} kg บนพื้นราบ μ=${mu} ด้วยแรง ${f} N ความเร่งกี่ m/s² (g=10)`,a,`(${f} − ${N(mu*m*10)})/${m}`]}],
+['การเคลื่อนที่เป็นวงกลม','a = v²/r ,  F = mv²/r',()=>{const r=R(2,8),k=R(1,5),v=r*k;return[`อัตราเร็ว ${v} m/s รัศมี ${r} m ความเร่งสู่ศูนย์กลางกี่ m/s²`,v*k,`${v}²/${r}`]},()=>{const m=R(2,9),r=P([2,4,5]),v=r*R(2,5);return[`มวล ${m} kg วิ่งเป็นวงกลมรัศมี ${r} m ด้วย ${v} m/s แรงสู่ศูนย์กลางกี่ N`,m*v*v/r,`${m}×${v}²/${r}`]}]]],
+['ฟ','⚡','งานและพลังงาน',[
+['งาน','W = F s cos θ',()=>{const f=R(5,40),s=R(2,15);return[`ออกแรง ${f} N ในทิศการเคลื่อนที่ ระยะ ${s} m งานกี่ J`,f*s,`${f}×${s}`]},()=>{const f=R(5,30)*2,s=R(3,15);return[`ลากของด้วยแรง ${f} N ทำมุม 60° กับพื้น ระยะ ${s} m งานกี่ J`,f*s/2,`${f}×${s}×½`]}],
+['พลังงานกล','Ek = ½mv² ,  Ep = mgh',()=>{const m=R(1,8)*2,v=R(3,12);return[`มวล ${m} kg เร็ว ${v} m/s พลังงานจลน์กี่ J`,m*v*v/2,`½×${m}×${v}²`]},()=>{const k=R(1,5),h=5*k*k;return[`ปล่อยวัตถุไถลบนรางลื่นสูง ${h} m อัตราเร็วที่ปลายล่างกี่ m/s (g=10)`,10*k,`√(2×10×${h})`]}]]],
+['ฟ','☄️','โมเมนตัมและการชน',[
+['โมเมนตัม','p = mv ,  m₁u₁ + m₂u₂ = (m₁+m₂)v',()=>{const m=R(2,20),v=R(3,20);return[`มวล ${m} kg เร็ว ${v} m/s โมเมนตัมกี่ kg·m/s`,m*v,`${m}×${v}`]},()=>{const a=R(1,5),b=R(1,5),v=R(2,8),u=v*(1+b);return[`มวล ${a} kg เร็ว ${u} m/s ชนแล้วติดกับมวล ${b*a} kg ที่อยู่นิ่ง ความเร็วหลังชนกี่ m/s`,N(u/(1+b)),`${a}×${u}/(${a}+${a*b})`]}],
+['แรงดล','I = FΔt = mv − mu',()=>{const f=R(10,90),t=R(2,9);return[`แรง ${f} N กระทำ ${t} s การดลกี่ N·s`,f*t,`${f}×${t}`]},()=>{const u=R(5,20),v=R(3,u),m=R(1,5);return[`ลูกบอล ${m} kg ชนผนังด้วย ${u} m/s เด้งกลับ ${v} m/s ใช้เวลา 0.1 s ขนาดแรงเฉลี่ยกี่ N`,m*(u+v)*10,`${m}×(${u}+${v})/0.1`]}]]],
+['ฟ','🌊','คลื่นและเสียง',[
+['คลื่น','v = fλ ,  f = 1/T',()=>{const f=R(2,50),l=R(2,12);return[`ความถี่ ${f} Hz ความยาวคลื่น ${l} m อัตราเร็วกี่ m/s`,f*l,`${f}×${l}`]},()=>{const v=R(2,30)*5,T=P([.2,.4,.5,2]);return[`คลื่นเร็ว ${v} m/s คาบ ${T} s ความยาวคลื่นกี่ m`,N(v*T),`λ = vT`]}],
+['เสียง','เสียงสะท้อน d = vt/2 ,  β = 10 log(I/I₀) ,  I₀ = 10⁻¹²',()=>{const t=P([.5,1,2,3,4]);return[`ได้ยินเสียงสะท้อนใน ${t} s เสียงเร็ว 340 m/s ผนังอยู่ห่างกี่ m`,170*t,`340×${t}/2`]},()=>{const k=R(2,10);return[`ความเข้มเสียง 10^−${k} W/m² ระดับเสียงกี่ dB`,120-10*k,`10 log 10^${12-k}`]}]]],
+['ฟ','🔋','ไฟฟ้ากระแส',[
+['กฎของโอห์ม','V = IR ,  อนุกรม R = R₁+R₂ ,  ขนาน 1/R = 1/R₁+1/R₂',()=>{const i=R(2,9),r=R(3,20);return[`กระแส ${i} A ผ่านตัวต้านทาน ${r} Ω ความต่างศักย์กี่ V`,i*r,`${i}×${r}`]},()=>{const a=R(2,9),h=R(2,6),i=R(2,5),v=i*(a+h);return[`${a} Ω ต่ออนุกรมกับชุดขนาน ${2*h} Ω สองตัว ต่อกับ ${v} V กระแสรวมกี่ A`,i,`R รวม = ${a}+${h}`]}],
+['กำลังและค่าไฟ','P = VI ,  หน่วย = kW × ชั่วโมง',()=>{const i=R(2,10);return[`เครื่องใช้ไฟฟ้า 220 V กระแส ${i} A กำลังกี่ W`,220*i,`220×${i}`]},()=>{const w=R(1,4)*500,h=R(2,8);return[`เครื่อง ${w} W ใช้วันละ ${h} ชม. นาน 30 วัน หน่วยละ 4 บาท ค่าไฟกี่บาท`,w*h*120/1000,`${w/1000}×${h}×30×4`]}]]]];
+
+const $=document.getElementById('app'),key='starquest';
+let best={};try{best=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+const save=(k,v)=>{best[k]=Math.max(best[k]||0,v);try{localStorage.setItem(key,JSON.stringify(best))}catch(e){}};
+let G,timer,ac;
+function beep(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
+function view(h){clearInterval(timer);$.innerHTML=h;scrollTo(0,0)}
+const btn=(t,fn,c='')=>`<button class="${c}" onclick="${fn}">${t}</button>`;
+function home(s='ค'){G=null;const x=best.xp||0;view(`<h1 class="logo">🚀 ตะลุยดาว<br>คณิต-ฟิสิกส์</h1>
+<div class="hud">🧑‍🚀 นักบินเลเวล ${Math.floor(x/200)+1} (XP ${x%200}/200)<div class="bar"><i style="width:${x%200/2}%"></i></div></div>
+<div class="row">${btn('🔢 กาแล็กซีคณิต',"home('ค')",s=='ค'?'go':'')}${btn('⚛️ กาแล็กซีฟิสิกส์',"home('ฟ')",s=='ฟ'?'go':'')}</div>
+${btn(`♾️ Endless: ฝูงมอนสเตอร์ไม่รู้จบ (สถิติ ${best.e||0})`,"start('e')",'go skill')}
+${btn('📝 โหมดพิเศษ: สนามสอบจำลอง','special()','go skill')}
+<div class="map">${CH.map((c,i)=>c[0]==s?`<div class="node"><button class="planet" aria-label="${c[2]}" onclick="chapter(${i})">${c[1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${c[2]}</span></div>`:'').join('')}</div>`)}
+const MON=['👾','🐙','👹','🤖','👻','🦑','🐲','🦂','🦖','👽','🐍','🧟','🐉'];
+const need=()=>G.m=='b'?7:3;
+const foeHp=()=>100-(G.m=='e'?G.ok%3:Math.min(G.ok,need()))/need()*100;
+function scene(i){const m=G.m,w=Math.floor(G.ok/3);return`<div class="stage" id="stage"><div class="unit"><b>🚀</b>คุณ<div class="bar"><i id="hh" style="width:${G.hp/3*100}%"></i></div></div><div class="unit"><b>${MON[(m=='e'?w:i)%MON.length]}</b>${m=='b'?'บอสใหญ่':m=='e'?'ระลอกที่ '+(w+1):'ผู้พิทักษ์ดาว'}<div class="bar"><i id="mh" style="width:${foeHp()}%"></i></div></div></div>`}
+function fx(good){const s=document.getElementById('stage'),add=(c,t,css='')=>s.insertAdjacentHTML('beforeend',`<span class="${c}" style="${css}">${t}</span>`);
+add(good?'shot':'shot back',good?'⚡':'🔥');add('dmg',good?(G.combo>1?'คอมโบ x'+G.combo:'โดน!'):'โอ๊ย!',good?'right:18%':'left:14%');
+if(good)document.getElementById('mh').style.width=(G.m=='e'&&G.ok%3==0?0:foeHp())+'%';else{document.getElementById('hh').style.width=G.hp/3*100+'%';s.classList.add('hit')}}
+function cut(){if(G.done||G.used)return;G.used=1;[...document.querySelectorAll('.ans button')].filter((b,k)=>G.opts[k]!==G.a).slice(0,2).forEach(b=>b.disabled=true);document.querySelector('.skill').remove()}
+function chapter(i){const c=CH[i];view(`${btn('← แผนที่ดาว',`home('${c[0]}')`)}<h2>${c[1]} ${c[2]}</h2>${c[3].map((t,j)=>`<div class="card"><b>${t[0]}</b><div class="row">${[0,1].map(l=>btn(`${l?'🔥 ยาก':'🌱 ง่าย'} ${'⭐'.repeat(best[`s${i}.${j}.${l}`]||0)}`,`start('s',${i},${j},${l})`)).join('')}</div></div>`).join('')}
+<div class="card"><b>👾 บททดสอบ: สู้บอส</b><p>10 ข้อ ไม่มีสูตรให้ดู ตอบถูก 7 ข้อขึ้นไปจึงชนะ</p>${btn('⚔️ เข้าสู้บอส',`start('b',${i})`,'go')}</div>`)}
+function start(m,i,j,l){G={m,i,j,l,n:0,ok:0,hp:3,score:0,combo:0};next()}
+function next(){const{m}=G;if(m=='s'&&(G.n==5||!G.hp)||m=='b'&&G.n==10||m=='e'&&!G.hp)return end();
+let i=G.i,j=G.j,l=G.l;if(m!='s'){if(m=='e')i=R(0,CH.length-1);j=R(0,1);l=m=='b'?+(G.n>=5):+(Math.random()<Math.min(.8,G.n/15))}
+const t=CH[i][3][j],[q,a,sol,pool]=t[2+l](),ans=typeof a=='number'?N(a):a,set=new Set([ans]);
+const alt=pool?[...pool]:[a+1,a-1,a*2,N(a/2),a+10,a-10,a+2,a+5].map(N).filter(x=>a<0||x>0);
+while(set.size<4&&alt.length)set.add(alt.splice(R(0,alt.length-1),1)[0]);
+for(let k=3;set.size<4;k++)set.add(typeof a=='number'?N(a+k):k+'/'+(k+4));
+G.opts=[...set].sort(()=>Math.random()-.5);G.a=ans;G.sol=sol;G.l2=l;G.done=0;G.n++;
+view(`<div class="row">${btn('✕ ออก',m=='e'?'home()':`chapter(${G.i})`)}<span>${m=='b'?`ข้อ ${G.n}/10`:'❤️'.repeat(G.hp)+(m=='s'?` ข้อ ${G.n}/5`:` ${G.score} แต้ม`)}</span><span>${G.combo>1?'🔥 x'+G.combo:''}</span></div>
+${scene(i)}${m=='e'?'<div class="bar"><i id="tm" style="width:100%"></i></div>':''}
+<div class="card"><small>${CH[i][2]}: ${t[0]} (${l?'ยาก':'ง่าย'})</small>${m!='b'?`<div class="spell">📜 ${t[1]}</div>`:''}<div class="q">${q}</div>
+<div class="grid ans">${G.opts.map((o,k)=>btn(o,`pick(${k})`)).join('')}</div>${m!='b'&&!G.used?btn('🔮 สกิลตัด 2 ตัวเลือก (ใช้ได้ครั้งเดียว)','cut()','skill'):''}<div id="fb" aria-live="polite"></div></div>`);
+if(m=='e'){let s=90;timer=setInterval(()=>{document.getElementById('tm').style.width=--s/.9+'%';if(!s)pick(-1)},1000)}}
+function pick(k){if(!G||G.done)return;G.done=1;clearInterval(timer);const good=G.opts[k]===G.a;const sk=document.querySelector('.ans+.skill');if(sk)sk.remove();
+document.querySelectorAll('.ans button').forEach((b,x)=>{b.disabled=true;if(G.opts[x]===G.a)b.className='right';else if(x==k)b.className='wrong'});
+if(good){G.ok++;G.combo++;G.score+=(G.l2?20:10)*Math.min(G.combo,5);beep(880);fx(1)}else{G.combo=0;if(G.m!='b')G.hp--;beep(180);fx(0)}
+document.getElementById('fb').innerHTML=`<p><b>${good?'💥 โจมตีโดน!':k<0?'⏰ หมดเวลา':'🛡️ พลาด!'}</b>${G.m!='b'?`<br>คำตอบ: ${G.a} (${G.sol})`:''}</p>${btn('ไปต่อ','next()','go')}`}
+function end(){const{m,i,j,l,ok,score}=G;let msg,again;save('xp',(best.xp||0)+score);
+if(m=='s'){const st=ok==5?3:ok>=4?2:ok>=3?1:0;save(`s${i}.${j}.${l}`,st);msg=`<div class="foe">${'⭐'.repeat(st)||'🌑'}</div><h2>${st?'ผ่านด่าน!':'ยังไม่ผ่าน ลองอีกรอบ'}</h2><p>ถูก ${ok} จาก ${G.n} ข้อ</p>`;again=`start('s',${i},${j},${l})`}
+else if(m=='b'){save('b'+i,ok);msg=`<div class="foe">${ok>=7?'🏆':'👾'}</div><h2>${ok>=7?'ปราบบอสสำเร็จ!':'บอสยังรอด'}</h2><p>ถูก ${ok}/10 ข้อ</p>`;again=`start('b',${i})`}
+else{save('e',score);msg=`<div class="foe">🚀</div><h2>จบการเดินทาง: ${score} แต้ม</h2><p>ถูก ${ok} ข้อ สถิติสูงสุด ${best.e} แต้ม</p>`;again=`start('e')`}
+view(`<div class="card" style="text-align:center">${msg}<div class="row" style="justify-content:center">${btn('เล่นอีกครั้ง',again,'go')}${btn('กลับ',m=='e'?'home()':`chapter(${i})`)}</div></div>`)}
+onkeydown=e=>{if(G&&!G.done&&e.key>='1'&&e.key<='4')pick(e.key-1)};
+const sh=a=>[...a].sort(()=>Math.random()-.5),g=(c,t)=>l=>CH[c][3][t][2+l]();
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17]];
+const logic=l=>{const O=[['∧',(a,b)=>a&&b],['∨',(a,b)=>a||b],['→',(a,b)=>!a||b],['↔',(a,b)=>a==b]],x=P(O),y=P(O),z=P(O),n=l?3:2;let c=0;for(let k=0;k<2**n;k++){const p=!!(k&1),q=!!(k&2),r=!!(k&4);c+=!!y[1](x[1](p,q),l?z[1](!r,p):!p)}return[`(p ${x[0]} q) ${y[0]} ${l?`(~r ${z[0]} p)`:'~p'} เป็นจริงกี่กรณีในตารางค่าความจริง`,''+c,'ไล่ตารางค่าความจริง',[0,1,2,3,4,5,6,7,8].slice(0,2**n+1).map(String)]};
+const poly=l=>{if(!l){const a=R(-5,5),b=R(1,9),c=R(2,4);return[`เศษจากการหาร x³ ${S(a)}x + ${b} ด้วย x − ${c}`,c**3+a*c+b,`P(${c})`]}const a=R(2,4),b=R(1,9),c=R(5,20);let n=0;for(let x=-30;x<=30;x++)n+=Math.abs(a*x-b)<=c;return[`อสมการ |${a}x − ${b}| ≤ ${c} มีคำตอบที่เป็นจำนวนเต็มกี่จำนวน`,n,`−${c} ≤ ${a}x−${b} ≤ ${c}`]};
+const cx=l=>{if(!l){const[a,b,c]=P(TRI);return[`|${a} − ${b}i| เท่ากับเท่าใด`,c,'√(a²+b²)']}const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5),f=(x,y)=>`${x} ${S(y)}i`,x=a*c-b*d,y=a*d+b*c;return[`(${a} + ${b}i)(${c} + ${d}i) เท่ากับข้อใด`,f(x,y),'i² = −1',[f(a*c+b*d,y),f(x,a*d-b*c),f(y,x),f(a*c,b*d),f(x+1,y),f(x,y+1)]]};
+const mat=l=>{const a=R(2,9),b=R(1,6),c=R(1,6),d=R(2,9),D=a*d-b*c;if(!l)return[`det ของ [[${a}, ${b}], [${c}, ${d}]]`,D,`${a}×${d}−${b}×${c}`];const k=R(2,4);return[`A เป็นเมทริกซ์ 3×3 และ det A = ${D} จงหา det(${k}A)`,k**3*D,`${k}³×det A`]};
+const geo=l=>{const[a,b,c]=P(TRI),h=R(1,6),k=R(1,6);return l?[`รัศมีของวงกลม x² + y² − ${2*h}x − ${2*k}y ${S(h*h+k*k-c*c)} = 0`,c,'จัดกำลังสองสมบูรณ์']:[`ระยะระหว่างจุด (${h}, ${k}) และ (${h+a}, ${k+b})`,c,'สูตรระยะทาง']};
+const vec=l=>{if(!l){const v=[1,2,3,4,5,6].map(()=>R(-4,6));return[`u=(${v.slice(0,3)}), v=(${v.slice(3)}) จงหา u·v`,v[0]*v[3]+v[1]*v[4]+v[2]*v[5],'คูณตามแกนแล้วบวก']}const[a,b,c,d]=P([[1,2,2,3],[2,3,6,7],[1,4,8,9],[4,4,7,9],[2,6,9,11]]),k=R(2,5);return[`ขนาดของเวกเตอร์ ${k}u เมื่อ u = (${a}, −${b}, ${c})`,k*d,`${k}×${d}`]};
+const stat=l=>{const m=R(10,40),d=R(1,6),e=R(1,5);return l?[`ความแปรปรวนประชากรของ ${sh([m-2*d,m-d,m,m+d,m+2*d]).join(', ')}`,2*d*d,`ค่าเฉลี่ย ${m}`]:[`ค่าเฉลี่ยของ ${sh([m-d,m+d,m-e,m+e,m+5]).join(', ')}`,m+1,'ผลรวม ÷ 5']};
+const dist=l=>{if(!l){const n=R(2,20)*5,p=P([.2,.4,.6,.8]);return[`X แจกแจงทวินาม n=${n}, p=${p} ค่าคาดหมายของ X`,N(n*p),'E(X)=np']}const n=R(4,6),k=R(1,n-1);return[`โยนเหรียญเที่ยงตรง ${n} ครั้ง ความน่าจะเป็นที่ออกหัว ${k} ครั้งพอดี`,F(C(n,k),2**n),`C(${n},${k})/2^${n}`,[F(k,n),F(1,2**n),F(n,2**n),F(C(n,k)+1,2**n),F(1,2),F(C(n,k),2**(n-1))]]};
+const num=l=>{const a=R(2,20),d=R(2,9),t=R(0,l?2:1);if(l&&t==2){const p=R(2,9)*50,x=P([10,20,30]);return[`สินค้าราคา ${p} บาท ขึ้นราคา ${x}% แล้วลด ${x}% เหลือกี่บาท`,N(p*(1-x*x/10000)),'คิดทีละขั้น']}const s=[a,l?a+R(1,9):t?a*2:a+d];for(let i=2;i<6;i++)s.push(l?(t?s[i-1]+s[i-2]:s[i-1]+d*i):t?s[i-1]*2:s[i-1]+d);return[`จำนวนถัดไปของ ${s.slice(0,5).join(', ')}, …`,s[5],'หาความสัมพันธ์ของพจน์']};
+const spa=l=>{const t=R(0,2),n=R(3,l?7:5);if(t==0){const f=l?R(0,2):R(2,3),m=n-2;return[`ลูกบาศก์ทาสีทุกหน้า ตัดเป็น ${n}×${n}×${n} ลูกเล็ก มีกี่ลูกที่ถูกทาสี ${f} หน้าพอดี`,[m**3,6*m*m,12*m,8][f],'นึกตำแหน่ง มุม ขอบ หน้า แกน']}if(t==1){const A='↑↗→↘↓↙←↖',s=R(0,7),r=Array.from({length:l?4:2},()=>P([-135,-90,-45,45,90,135,180]));return[`ลูกศร ${A[s]} หมุนตามลำดับ ${r.join('°, ')}° (บวก = ตามเข็ม) จะชี้ทางใด`,A[(s+r.reduce((x,y)=>x+y)/45+80)%8],'รวมมุมแล้วหมุน',[...A]]}const f=R(1,l?4:3),h=R(1,l?3:2);return[`พับกระดาษครึ่ง ${f} ครั้ง แล้วเจาะทะลุ ${h} รู (ไม่โดนรอยพับ) คลี่ออกจะมีกี่รู`,h*2**f,`${h}×2^${f}`]};
+const mech=l=>{const t=R(0,2),a=R(2,6)*10,k=R(2,4);if(t==0)return[`เฟือง A ${a} ฟัน หมุน ${k*30} รอบ/นาที ขบกับเฟือง B ${l?a*3/2:a/2} ฟัน B หมุนกี่รอบ/นาที`,l?k*20:k*60,'ฟัน × รอบ เท่ากัน'];if(t==1)return[`รอกมีเชือกช่วยรับน้ำหนัก ${k} เส้น ยกของ ${a*k} N ${l?`ประสิทธิภาพ 80% `:''}ต้องออกแรงกี่ N`,l?N(a/.8):a,'F = W/(n × ประสิทธิภาพ)'];return[`คานสมดุล ของหนัก ${a*k} N ห่างจุดหมุน 1 m อีกด้านห่าง ${k} m ${l?'และคานเบา ต้องใช้แรงกดรวมกี่ N หากแบ่งให้สองคนเท่ากัน คนละ':'ต้องออกแรง'}กี่ N`,l?a/2:a,'โมเมนต์ทวน = ตาม']};
+const EX=[['รดน้ำต้นถั่วด้วยน้ำต่างปริมาณ แล้ววัดความสูง','ปริมาณน้ำ','ความสูงของต้น','ชนิดของดิน'],['ละลายน้ำตาลในน้ำต่างอุณหภูมิ แล้วจับเวลา','อุณหภูมิน้ำ','เวลาที่ละลาย','มวลน้ำตาล'],['แกว่งลูกตุ้มเชือกยาวต่างกัน แล้วจับคาบ','ความยาวเชือก','คาบการแกว่ง','มวลลูกตุ้ม'],['ต่อหลอดไฟกับถ่านจำนวนต่างกัน แล้ววัดความสว่าง','จำนวนถ่าน','ความสว่าง','ชนิดหลอดไฟ'],['ปล่อยรถบนรางเอียงมุมต่างกัน แล้ววัดความเร่ง','มุมเอียง','ความเร่งของรถ','มวลรถ']];
+const think=l=>{if(l&&Math.random()<.4){const k=R(2,9),b=R(1,20);return[`ผลทดลอง (x, y): (1, ${k+b}), (2, ${2*k+b}), (3, ${3*k+b}) ถ้าแนวโน้มคงเดิม x=8 จะได้ y เท่าใด`,8*k+b,`y = ${k}x + ${b}`]}const e=P(EX),i=R(1,3);return[`การทดลอง: ${e[0]} ข้อใดคือ${['ตัวแปรต้น','ตัวแปรตาม','ตัวแปรควบคุม'][i-1]}`,e[i],'ต้น = ที่เปลี่ยน, ตาม = ที่วัด',[...e.slice(1),...P(EX.filter(x=>x!=e)).slice(1),'สีของภาชนะ','ชื่อผู้ทดลอง']]};
+const KN=['กล้องโทรทรรศน์เจมส์ เวบบ์ สังเกตช่วงคลื่นใดเป็นหลัก|อินฟราเรด|รังสีแกมมา|รังสีเอกซ์|คลื่นวิทยุ|อัลตราไวโอเลต','เทคโนโลยี CRISPR-Cas9 ใช้ทำอะไร|แก้ไขยีน|ผลิตไฟฟ้า|กลั่นน้ำมัน|พยากรณ์อากาศ|พิมพ์สามมิติ','วัคซีน mRNA ส่งสิ่งใดเข้าสู่เซลล์|คำสั่งสร้างโปรตีน|เชื้อที่ยังมีชีวิต|ยาปฏิชีวนะ|เม็ดเลือดขาว|DNA ของผู้ป่วย','ก๊าซเรือนกระจกหลักจากการเผาเชื้อเพลิงฟอสซิล|คาร์บอนไดออกไซด์|ออกซิเจน|ไนโตรเจน|ฮีเลียม|อาร์กอน','โครงการ Artemis มุ่งส่งมนุษย์ไปที่ใด|ดวงจันทร์|ดาวศุกร์|ดาวพุธ|ดาวเสาร์|ดวงอาทิตย์','โนเบลฟิสิกส์ 2024 เกี่ยวกับเรื่องใด|โครงข่ายประสาทเทียม|หลุมดำ|คลื่นความโน้มถ่วง|เลเซอร์|ตัวนำยวดยิ่ง','โนเบลเคมี 2024 เกี่ยวกับเรื่องใด|การออกแบบและทำนายโครงสร้างโปรตีน|แบตเตอรี่ลิเทียม|พลาสติกนำไฟฟ้า|การค้นพบธาตุใหม่|ปุ๋ยเคมี','แบตเตอรี่โซลิดสเตตต่างจากลิเทียมไอออนทั่วไปที่ใด|อิเล็กโทรไลต์เป็นของแข็ง|ไม่มีขั้วไฟฟ้า|ไม่ต้องชาร์จ|ใช้น้ำเป็นเชื้อเพลิง|ให้ไฟกระแสสลับ','PM2.5 หมายถึงฝุ่นขนาดใด|ไม่เกิน 2.5 ไมโครเมตร|ไม่เกิน 2.5 มิลลิเมตร|หนัก 2.5 กรัม|2.5 นาโนเมตรเท่านั้น|มากกว่า 2.5 เซนติเมตร','หน่วยข้อมูลของคอมพิวเตอร์ควอนตัมคือ|คิวบิต|ไบต์|พิกเซล|โฟนอน|เฮิรตซ์','พลังงานฟิวชันเกิดจาก|นิวเคลียสเบาหลอมรวมกัน|นิวเคลียสหนักแตกตัว|การเผาถ่านหิน|การไหลของน้ำ|แรงลม','วัสดุหลักของชิปคอมพิวเตอร์ส่วนใหญ่|ซิลิคอน|ทองแดง|เหล็ก|ตะกั่ว|อะลูมิเนียม'];
+const know=()=>{const[q,a,...w]=P(KN).split('|');return[q,a,'ความรู้ทั่วไปด้านวิทย์-เทคโน',w]};
+const who=()=>P(['ต้น','ฟ้า','มะลิ','ก้อง','ข้าวหอม','ภูมิ']);
+const TH=[
+l=>{const p=R(8,12)*5,c=R(3,6)*5,n=R(20,60),k=R(10,40);return l?[`ร้านส้มตำของ${who()}มีค่าเช่าแผงวันละ ${k*(p-c)} บาท ขายจานละ ${p} บาท ต้นทุนจานละ ${c} บาท ต้องขายกี่จานจึงคุ้มทุน`,k,'ค่าเช่า ÷ กำไรต่อจาน']:[`${who()}ขายส้มตำ ${n} จาน จานละ ${p} บาท ต้นทุนจานละ ${c} บาท ได้กำไรกี่บาท`,n*(p-c),`${n}×(${p}−${c})`]},
+l=>{const v=R(2,6)*10,a=P([.5,1]),u=R(8,16)*10,t=R(2,4);return l?[`รถไฟฟ้าในกรุงเทพฯ ออกจากสถานีด้วยความเร่งคงตัว ${a} m/s² จนเร็ว ${v/2} m/s ใช้ระยะทางกี่เมตร`,(v/2)**2/(2*a),'s = v²/2a']:[`รถไฟจากกรุงเทพฯ ไปต่างจังหวัดวิ่งเฉลี่ย ${u} km/h นาน ${t} ชั่วโมง ได้ระยะกี่ km`,u*t,'s = vt']},
+l=>{const u=R(3,9)*10;return[`งานบุญบั้งไฟ จ.ยโสธร สมมติบั้งไฟพุ่งขึ้นตรงด้วยความเร็วต้น ${u} m/s คิดเฉพาะแรงโน้มถ่วง (g=10) ${l?'จะอยู่ในอากาศกี่วินาทีก่อนตกถึงระดับเดิม':'จะขึ้นได้สูงสุดกี่เมตร'}`,l?u/5:u*u/20,l?'2u/g':'u²/2g']},
+l=>{const m=R(3,9)*50,n=R(2,9),w=P([4,5,7]);return l?[`คืนลอยกระทง กระทงหนัก ${m} g ใส่เหรียญ ${n} เหรียญ เหรียญละ ${w} g ลอยนิ่ง จะจมแทนที่น้ำกี่ cm³ (น้ำ 1 g/cm³)`,m+n*w,'ปริมาตรแทนที่ = มวลรวม']:[`กระทงมวล ${m} g ลอยนิ่งในคลอง แรงลอยตัวกี่นิวตัน (g=10)`,m/100,'แรงลอยตัว = mg']},
+l=>{const a=R(4,10)*20,r=P([20,25,40,50]),m=R(30,90),d=R(2,9);return l?[`สมมติค่า PM2.5 ที่เชียงใหม่ลดจาก ${a} เหลือ ${a*(100-r)/100} µg/m³ ลดลงกี่เปอร์เซ็นต์`,r,'ผลต่าง ÷ ค่าเดิม × 100']:[`สมมติค่า PM2.5 สามวันที่เชียงใหม่คือ ${m-d}, ${m}, ${m+d} µg/m³ ค่าเฉลี่ยเป็นเท่าใด`,m,'ผลรวม ÷ 3']},
+l=>{const n=R(2,5),r=R(2,6),h=R(2,8),V=n*r*60*h,w=R(5,20),d=R(20,50);return l?[`น้ำท่วมขังในชุมชน ${V} ลบ.ม. ใช้เครื่องสูบ ${n} เครื่อง เครื่องละ ${r} ลบ.ม./นาที ใช้กี่ชั่วโมง`,h,`${V}/(${n}×${r}×60)`]:[`ถนนช่วงน้ำท่วมกว้าง ${w} m ยาว ${d} m น้ำลึก 0.5 m มีน้ำกี่ลูกบาศก์เมตร`,w*d/2,'กว้าง×ยาว×ลึก']},
+l=>{const[a,b,c]=P([[3,4,5],[6,8,10],[5,12,13]]),t=R(10,40);return l?[`เรือข้ามฟากแม่น้ำเจ้าพระยา หันหัวตั้งฉากกับฝั่งด้วย ${b} m/s แม่น้ำกว้าง ${b*t} m กระแสน้ำ ${a} m/s เรือถึงอีกฝั่งเยื้องไปกี่เมตร`,a*t,'เวลา × ความเร็วกระแสน้ำ']:[`เรือหางยาวมีความเร็วเทียบน้ำ ${b} m/s ตั้งฉากกับกระแสน้ำ ${a} m/s อัตราเร็วเทียบฝั่งกี่ m/s`,c,'พีทาโกรัส']},
+l=>{const k=R(10,80),p=R(8,18)*10,s=R(5,50)*100;return l?[`${who()}ฝากเงินสหกรณ์ ${s} บาท ดอกเบี้ยทบต้น 10% ต่อปี (สมมติ) ครบ 2 ปีมีเงินกี่บาท`,s*121/100,'เงินต้น×1.1²']:[`สวนทุเรียนจันทบุรีขาย ${k} kg กิโลกรัมละ ${p} บาท ลดให้ 10% ได้เงินกี่บาท`,k*p*9/10,'ราคารวม×0.9']},
+l=>{const n=R(5,9),k=R(2,3),r=R(3,8);return l?[`ร้านผลไม้ตลาดไทยมีผลไม้ ${n} ชนิด จัดกระเช้าเลือก ${k} ชนิดไม่ซ้ำ ได้กี่แบบ`,C(n,k),`C(${n},${k})`]:[`ร้านข้าวแกงมีแกง ${n} อย่าง ของทอด ${r} อย่าง เลือกอย่างละ 1 ได้กี่แบบ`,n*r,'กฎการคูณ']},
+l=>{const p=R(2,6),h=R(4,5),y=R(4,8),save=p*h*360*4;return l?[`ติดโซลาร์เซลล์ที่บ้านในภาคอีสาน ราคา ${save*y} บาท ประหยัดค่าไฟปีละ ${save} บาท กี่ปีคืนทุน`,y,'ราคา ÷ เงินที่ประหยัดต่อปี']:[`แผงโซลาร์กำลัง ${p} kW รับแดดเต็มที่วันละ ${h} ชั่วโมง 30 วันผลิตไฟกี่หน่วย`,p*h*30,'kW×ชั่วโมง×วัน']},
+l=>{const u=R(10,20),v=R(10,25);return l?[`นักตะกร้อฟาดลูกมวล 0.2 kg ที่พุ่งมา ${u} m/s ให้กลับทิศด้วย ${v} m/s สัมผัสลูก 0.01 s แรงเฉลี่ยกี่ N`,20*(u+v),'m(u+v)/Δt']:[`ลูกตะกร้อมวล 0.2 kg เร็ว ${v} m/s โมเมนตัมกี่ kg·m/s`,N(v/5),'p = mv']},
+l=>{const q=R(3,9),o=R(1,2),t=R(10,30);return l?[`เตรียมน้ำเล่นสงกรานต์ ถังจุ ${q*t} ลิตร เติมน้ำ ${q+o} ลิตร/นาที แต่รั่ว ${o} ลิตร/นาที กี่นาทีจึงเต็ม`,t,'ความจุ ÷ อัตราสุทธิ']:[`เติมน้ำใส่ถังสงกรานต์จุ ${q*t} ลิตร ด้วยอัตรา ${q} ลิตร/นาที ใช้กี่นาที`,t,'ความจุ ÷ อัตราไหล']}];
+let E;
+function special(){G=null;view(`${btn('← กลับ','home()')}<h2>📝 สนามสอบจำลอง</h2><p>สุ่มโจทย์ง่าย-ยาก 5 ตัวเลือก ไม่มีสูตร เฉลยเมื่อส่งข้อสอบ</p><div class="card"><b>TPAT3</b><p>70 ข้อ 100 คะแนน 180 นาที</p>${btn('เริ่มสอบ','exam(0)','go')}</div><div class="card"><b>A-Level คณิตศาสตร์ประยุกต์ 1</b><p>30 ข้อ (5 ข้อเติมตัวเลข) 90 นาที</p>${btn('เริ่มสอบ','exam(1)','go')}</div><div class="card"><b>🇹🇭 ภารกิจสถานการณ์ไทย</b><p>ระบบแต่งโจทย์ใหม่ 10 ข้อจากชีวิตจริงในไทย 20 นาที</p>${btn('เริ่มภารกิจ','exam(2)','go')}</div>`)}
+function exam(x){const phys=[7,8,9,10,11,12].flatMap(c=>[g(c,0),g(c,1)]);let plan;
+if(x==2)plan=[['สถานการณ์ในไทย',10,TH,10]];else if(!x)plan=[['ด้านตัวเลข',15,[num],60/45],['มิติสัมพันธ์',15,[spa],60/45],['เชิงกลและฟิสิกส์',15,[mech,mech,...sh(phys).slice(0,4)],60/45],['ความคิดเชิงวิทย์',15,[think],1.6],['ข่าวสารความรู้',10,[know],1.6]];
+else{let a,b,c,d;do{a=R(15,17);b=R(3,5);c=R(6,8);d=30-a-b-c}while(d<2||d>4);plan=[['จำนวนและพีชคณิต',a,[g(0,0),g(0,1),logic,poly,g(1,0),g(1,1),g(2,0),g(2,1),g(3,0),cx,mat,g(4,0),g(4,1)],100/30],['การวัดและเรขาคณิต',b,[geo,vec],100/30],['สถิติและความน่าจะเป็น',c,[stat,dist,g(5,0),g(5,1)],100/30],['แคลคูลัส',d,[g(6,0),g(6,1)],100/30]]}
+const qs=[],seen=new Set();plan.forEach(([sec,n,gs,pt])=>{let pool=[];for(let k=0;k<n;k++){if(!pool.length)pool=sh(gs);const f=pool.pop();let q,t=0;do q=f(R(0,1));while((seen.has(q[0])||q[3]&&new Set([q[1],...q[3]]).size<5)&&++t<40);seen.add(q[0]);const[text,a,sol,alt]=q,ans=typeof a=='number'?N(a):a,set=new Set([ans]);for(const v of sh(alt||[ans+1,ans-1,ans*2,ans/2,ans+10,ans-10,ans+2,ans+3].map(N))){if(set.size<5&&(alt||ans<0||v>=0))set.add(v)}for(let j=4;set.size<5;j++)set.add(typeof ans=='number'?ans+j:ans+' '.repeat(j));qs.push({sec,pt,text,a:ans,sol,o:sh(set)})}});
+if(x==1)sh(qs.filter(q=>typeof q.a=='number')).slice(0,5).forEach(q=>q.fill=1);
+E={x,qs,cur:0,ans:[],end:Date.now()+[180,90,20][x]*60000};show()}
+function show(){const q=E.qs[E.cur],v=E.ans[E.cur];view(`<div class="row">${btn('ออก (ไม่บันทึก)','special()')}<b id="clock"></b></div><div class="card"><small>ข้อ ${E.cur+1}/${E.qs.length} ${q.sec}</small><div class="q">${q.text}</div>${q.fill?`<label>พิมพ์คำตอบเป็นตัวเลข <input type="number" step="any" style="font:inherit;width:100%;padding:10px" value="${v??''}" oninput="E.ans[E.cur]=this.value"></label>`:q.o.map((o,k)=>`<button class="skill ${v===k?'go':''}" onclick="E.ans[E.cur]=${k};show()">${k+1}) ${o}</button>`).join('')}</div><div class="row">${btn('ก่อนหน้า','move(-1)')}${btn('ส่งข้อสอบ','submit()')}${btn('ถัดไป','move(1)','go')}</div><p>${E.qs.map((_,k)=>`<button style="padding:2px;width:40px;margin:2px" class="${E.ans[k]>=''||E.ans[k]>=0?'go':''}" onclick="E.cur=${k};show()">${k+1}</button>`).join('')}</p>`);
+const tick=()=>{const s=Math.max(0,Math.round((E.end-Date.now())/1000));document.getElementById('clock').textContent=`⏱️ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s)submit(1)};timer=setInterval(tick,1000);tick()}
+function move(d){E.cur=Math.min(E.qs.length-1,Math.max(0,E.cur+d));show()}
+function submit(force){const blank=E.qs.filter((_,k)=>E.ans[k]===undefined||E.ans[k]==='').length;if(!force&&blank&&!E.warn){E.warn=1;document.getElementById('clock').insertAdjacentHTML('afterend',`<span>ยังว่าง ${blank} ข้อ กดส่งอีกครั้งเพื่อยืนยัน</span>`);return}
+const sec={},wrong=[];let total=0;E.qs.forEach((q,k)=>{const v=E.ans[k],ok=q.fill?v!==undefined&&v!==''&&Math.abs(v-q.a)<.01:q.o[v]===q.a;const s=sec[q.sec]||(sec[q.sec]=[0,0]);s[1]++;if(ok){s[0]++;total+=q.pt}else wrong.push(`<details class="card"><summary>ข้อ ${k+1}: ${q.text}</summary><p>คำตอบ: ${q.a} (${q.sol})</p></details>`)});
+view(`<div class="card"><h2>🏅 ได้ ${total.toFixed(1)} / 100 คะแนน</h2>${Object.entries(sec).map(([n,s])=>`<p>${n}: ${s[0]}/${s[1]}<span class="bar" style="display:block"><i style="width:${s[0]/s[1]*100}%"></i></span></p>`).join('')}${btn('สอบชุดใหม่',`exam(${E.x})`,'go')} ${btn('หน้าแรก','home()')}</div><h2>ข้อที่พลาด</h2>${wrong.join('')}`)}
+home();
+</script>
+</body>
+</html>

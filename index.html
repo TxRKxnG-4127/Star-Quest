@@ -120,7 +120,7 @@ function home(s='ค'){G=null;const x=best.xp||0;view(`<h1 class="logo">🚀 ต
 <div class="row">${btn('🔢 กาแล็กซีคณิต',"home('ค')",s=='ค'?'go':'')}${btn('⚛️ กาแล็กซีฟิสิกส์',"home('ฟ')",s=='ฟ'?'go':'')}</div>
 ${btn(`♾️ Endless: ฝูงมอนสเตอร์ไม่รู้จบ (สถิติ ${best.e||0})`,"start('e')",'go skill')}
 ${btn('📝 โหมดพิเศษ: สนามสอบจำลอง','special()','go skill')}
-<div class="map">${[0,13,14,1,2,3,15,16,4,17,18,19,20,5,6,7,8,9,10,11,12].map(i=>[CH[i],i]).map(([c,i])=>c[0]==s?`<div class="node"><button class="planet" aria-label="${c[2]}" onclick="chapter(${i})">${c[1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${c[2]}</span></div>`:'').join('')}</div>`)}
+<div class="map">${s=='ค'?catNodes():''}${[7,8,9,10,11,12].map(i=>[CH[i],i]).map(([c,i])=>c[0]==s?`<div class="node"><button class="planet" aria-label="${c[2]}" onclick="chapter(${i})">${c[1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${c[2]}</span></div>`:'').join('')}</div>`)}
 const MON=['👾','🐙','👹','🤖','👻','🦑','🐲','🦂','🦖','👽','🐍','🧟','🐉'];
 const need=()=>G.m=='b'?7:3;
 const foeHp=()=>100-(G.m=='e'?G.ok%3:Math.min(G.ok,need()))/need()*100;
@@ -129,7 +129,7 @@ function fx(good){const s=document.getElementById('stage'),add=(c,t,css='')=>s.i
 add(good?'shot':'shot back',good?'⚡':'🔥');add('dmg',good?(G.combo>1?'คอมโบ x'+G.combo:'โดน!'):'โอ๊ย!',good?'right:18%':'left:14%');
 if(good)document.getElementById('mh').style.width=(G.m=='e'&&G.ok%3==0?0:foeHp())+'%';else{document.getElementById('hh').style.width=G.hp/3*100+'%';s.classList.add('hit')}}
 function cut(){if(G.done||G.used)return;G.used=1;[...document.querySelectorAll('.ans button')].filter((b,k)=>G.opts[k]!==G.a).slice(0,2).forEach(b=>b.disabled=true);document.querySelector('.skill').remove()}
-function chapter(i){const c=CH[i];view(`${btn('← แผนที่ดาว',`home('${c[0]}')`)}<h2>${c[1]} ${c[2]}</h2>${c[3].map((t,j)=>`<div class="card"><b>${t[0]}</b><div class="row">${[0,1].map(l=>btn(`${l?'🔥 ยาก':'🌱 ง่าย'} ${'⭐'.repeat(best[`s${i}.${j}.${l}`]||0)}`,`start('s',${i},${j},${l})`)).join('')}</div></div>`).join('')}
+function chapter(i){const c=CH[i];view(`${btn('← กลับ',`back(${i})`)}<h2>${c[1]} ${c[2]}</h2>${c[3].map((t,j)=>`<div class="card"><b>${t[0]}</b><div class="row">${[0,1].map(l=>btn(`${l?'🔥 ยาก':'🌱 ง่าย'} ${'⭐'.repeat(best[`s${i}.${j}.${l}`]||0)}`,`start('s',${i},${j},${l})`)).join('')}</div></div>`).join('')}
 <div class="card"><b>👾 บททดสอบ: สู้บอส</b><p>10 ข้อ ไม่มีสูตรให้ดู ตอบถูก 7 ข้อขึ้นไปจึงชนะ</p>${btn('⚔️ เข้าสู้บอส',`start('b',${i})`,'go')}</div>`)}
 function start(m,i,j,l){G={m,i,j,l,n:0,ok:0,hp:3,score:0,combo:0};next()}
 function next(){const{m}=G;if(m=='s'&&(G.n==5||!G.hp)||m=='b'&&G.n==10||m=='e'&&!G.hp)return end();
@@ -217,12 +217,19 @@ w('กฎของไซน์','a/sin A = b/sin B = c/sin C = 2R',l=>{const a=R
 add(4,w('อนุกรมเรขาคณิตจำกัด','Sₙ = a₁(rⁿ−1)/(r−1)',l=>{const a=R(2,6),r=l?3:2,n=R(4,7);return[`ผลบวก ${n} พจน์แรก a₁=${a}, r=${r}`,a*(r**n-1)/(r-1),'แทนสูตร']}));
 add(5,w('วิธีเรียงสับเปลี่ยน','Pₙ,ᵣ = n!/(n−r)! , วงกลม = (n−1)!',l=>{const n=R(5,8);return l?[`คน ${n} คนนั่งรอบโต๊ะกลมได้กี่วิธี`,[24,120,720,5040][n-5],`(${n}−1)!`]:[`เลือก 3 คนจาก ${n} คนมายืนเรียงแถวได้กี่วิธี`,n*(n-1)*(n-2),`P(${n},3)`]}));
 add(6,w('ลิมิตและความต่อเนื่อง','ต่อเนื่องที่ a ⇔ lim f(x) = f(a)',l=>{const a=R(2,9),b=R(1,9);return l?[`lim (x→${a}) (x² − ${a*a})/(x − ${a})`,2*a,'แยกตัวประกอบ']:[`f(x) = x² + ${b} เมื่อ x ≠ ${a} และ f(${a}) = k ถ้า f ต่อเนื่อง k คือ`,a*a+b,'k = ลิมิต']}));
+[[0,'เซต'],[1,'ฟังก์ชัน'],[2,'ฟังก์ชันเอกซ์โพเนนเชียลและฟังก์ชันลอการิทึม'],[3,'ฟังก์ชันตรีโกณมิติ'],[4,'ลำดับและอนุกรม'],[5,'หลักการนับเบื้องต้น'],[6,'แคลคูลัสเบื้องต้น'],[18,'เวกเตอร์ในสามมิติ'],[20,'การแจกแจงความน่าจะเป็นเบื้องต้น']].forEach(([i,n])=>CH[i][2]=n);
+const t5=CH[5][3];CH[5][3]=[t5[0],t5[2]];
+CH.push(['ค','🪙','ความน่าจะเป็น',[t5[1],w('กฎการบวกและเหตุการณ์ไม่ซ้ำ','P(A∪B) = P(A)+P(B)−P(A∩B) , P(E)=n(E)/n(S)',l=>{if(!l){const a=R(4,9),b=R(4,9),c=R(1,3);return[`P(A)=${a}/20, P(B)=${b}/20, P(A∩B)=${c}/20 จงหา P(A∪B)`,F(a+b-c,20),`(${a}+${b}−${c})/20`,['1/20','1/10','3/20','1/5','1/4','3/10','7/20','2/5','9/20','1/2','3/5']]}const s=R(2,12);return[`ทอยลูกเต๋า 2 ลูก โอกาสที่ผลรวมเท่ากับ ${s}`,F(6-Math.abs(s-7),36),`n(E)=${6-Math.abs(s-7)}, n(S)=36`,['1/36','1/18','1/12','1/9','5/36','1/6','7/36','1/4']]})]]);
+const CAT=[['ส่วนที่ 1: สาระจำนวนและพีชคณิต','🔢',[0,13,14,1,2,3,15,16,4]],['ส่วนที่ 2: สาระการวัดและเรขาคณิต','📐',[17,18]],['ส่วนที่ 3: สาระสถิติและความน่าจะเป็น','🎲',[19,20,5,21]],['ส่วนที่ 4: สาระแคลคูลัส','♾️',[6]]];
+const catNodes=()=>CAT.map((k,n)=>`<div class="node"><button class="planet" aria-label="${k[0]}" onclick="category(${n})">${k[1]}</button><span>${k[0]}<br><small>${k[2].length} โหมดย่อย</small></span></div>`).join('');
+function category(n){const k=CAT[n];G=null;view(`${btn('← หมวดคณิต',"home('ค')")}<h2>${k[1]} ${k[0]}</h2><p>เลือกโหมดย่อย</p><div class="map">${k[2].map(i=>`<div class="node"><button class="planet" aria-label="${CH[i][2]}" onclick="chapter(${i})">${CH[i][1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${CH[i][2]}</span></div>`).join('')}</div>`)}
+const back=i=>CH[i][0]=='ค'?category(CAT.findIndex(k=>k[2].includes(i))):home('ฟ');
 let E;
 function special(){G=null;view(`${btn('← กลับ','home()')}<h2>📝 สนามสอบจำลอง</h2><p>สุ่มโจทย์ง่าย-ยาก 5 ตัวเลือก ไม่มีสูตร เฉลยเมื่อส่งข้อสอบ</p><div class="card"><b>TPAT3</b><p>70 ข้อ 100 คะแนน 180 นาที</p>${btn('เริ่มสอบ','exam(0)','go')}</div><div class="card"><b>A-Level คณิตศาสตร์ประยุกต์ 1</b><p>30 ข้อ (5 ข้อเติมตัวเลข) 90 นาที</p>${btn('เริ่มสอบ','exam(1)','go')}</div><div class="card"><b>🇹🇭 ภารกิจสถานการณ์ไทย</b><p>ระบบแต่งโจทย์ใหม่ 10 ข้อจากชีวิตจริงในไทย 20 นาที</p>${btn('เริ่มภารกิจ','exam(2)','go')}</div>`)}
 function exam(x){const phys=[7,8,9,10,11,12].flatMap(c=>[g(c,0),g(c,1)]);let plan;
 if(x==2)plan=[['สถานการณ์ในไทย',10,TH,10]];else if(!x)plan=[['ด้านตัวเลข',15,[num],60/45],['มิติสัมพันธ์',15,[spa],60/45],['เชิงกลและฟิสิกส์',15,[mech,mech,...sh(phys).slice(0,4)],60/45],['ความคิดเชิงวิทย์',15,[think],1.6],['ข่าวสารความรู้',10,[know],1.6]];
 else{let a,b,c,d;do{a=R(15,17);b=R(3,5);c=R(6,8);d=30-a-b-c}while(d<2||d>4);plan=[['จำนวนและพีชคณิต',a,[g(0,0),g(0,1),logic,poly,g(1,0),g(1,1),g(2,0),g(2,1),g(3,0),cx,mat,g(4,0),g(4,1)],100/30],['การวัดและเรขาคณิต',b,[geo,vec],100/30],['สถิติและความน่าจะเป็น',c,[stat,dist,g(5,0),g(5,1)],100/30],['แคลคูลัส',d,[g(6,0),g(6,1)],100/30]]}
-if(x==1){const mm=[[0,13,14,1,2,3,15,16,4],[17,18],[19,20,5],[6]];plan.forEach((p,i)=>p[2]=mm[i].flatMap(c=>CH[c][3].map((_,t)=>g(c,t))))}
+if(x==1){const mm=[[0,13,14,1,2,3,15,16,4],[17,18],[19,20,5,21],[6]];plan.forEach((p,i)=>p[2]=mm[i].flatMap(c=>CH[c][3].map((_,t)=>g(c,t))))}
 const qs=[],seen=new Set();plan.forEach(([sec,n,gs,pt])=>{let pool=[];for(let k=0;k<n;k++){if(!pool.length)pool=sh(gs);const f=pool.pop();let q,t=0;do q=f(R(0,1));while((seen.has(q[0])||q[3]&&new Set([q[1],...q[3]]).size<5)&&++t<40);seen.add(q[0]);const[text,a,sol,alt]=q,ans=typeof a=='number'?N(a):a,set=new Set([ans]);for(const v of sh(alt||[ans+1,ans-1,ans*2,ans/2,ans+10,ans-10,ans+2,ans+3].map(N))){if(set.size<5&&(alt||ans<0||v>=0))set.add(v)}for(let j=4;set.size<5;j++)set.add(typeof ans=='number'?ans+j:ans+' '.repeat(j));qs.push({sec,pt,text,a:ans,sol,o:sh(set)})}});
 if(x==1)sh(qs.filter(q=>typeof q.a=='number')).slice(0,5).forEach(q=>q.fill=1);
 E={x,qs,cur:0,ans:[],end:Date.now()+[180,90,20][x]*60000};show()}

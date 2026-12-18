@@ -117,10 +117,10 @@ function view(h){clearInterval(timer);$.innerHTML=h;scrollTo(0,0)}
 const btn=(t,fn,c='')=>`<button class="${c}" onclick="${fn}">${t}</button>`;
 function home(s='ค'){G=null;const x=best.xp||0;view(`<h1 class="logo">🚀 ตะลุยดาว<br>คณิต-ฟิสิกส์</h1>
 <div class="hud">🧑‍🚀 นักบินเลเวล ${Math.floor(x/200)+1} (XP ${x%200}/200)<div class="bar"><i style="width:${x%200/2}%"></i></div></div>
-<div class="row">${btn('🔢 กาแล็กซีคณิต',"home('ค')",s=='ค'?'go':'')}${btn('⚛️ กาแล็กซีฟิสิกส์',"home('ฟ')",s=='ฟ'?'go':'')}</div>
+<div class="row">${btn('🔢 กาแล็กซีคณิต',"home('ค')",s=='ค'?'go':'')}${btn('⚛️ กาแล็กซีฟิสิกส์',"home('ฟ')",s=='ฟ'?'go':'')}${btn('🛠️ กาแล็กซีวิศวะ',"home('ว')",s=='ว'?'go':'')}</div>
 ${btn(`♾️ Endless: ฝูงมอนสเตอร์ไม่รู้จบ (สถิติ ${best.e||0})`,"start('e')",'go skill')}
 ${btn('📝 โหมดพิเศษ: สนามสอบจำลอง','special()','go skill')}
-<div class="map">${s=='ค'?catNodes():''}${[7,8,9,10,11,12].map(i=>[CH[i],i]).map(([c,i])=>c[0]==s?`<div class="node"><button class="planet" aria-label="${c[2]}" onclick="chapter(${i})">${c[1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${c[2]}</span></div>`:'').join('')}</div>`)}
+<div class="map">${s=='ค'?catNodes():''}${[7,8,9,10,11,12,22,23,24,25,26].map(i=>[CH[i],i]).map(([c,i])=>c[0]==s?`<div class="node"><button class="planet" aria-label="${c[2]}" onclick="chapter(${i})">${c[1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${c[2]}</span></div>`:'').join('')}</div>`)}
 const MON=['👾','🐙','👹','🤖','👻','🦑','🐲','🦂','🦖','👽','🐍','🧟','🐉'];
 const need=()=>G.m=='b'?7:3;
 const foeHp=()=>100-(G.m=='e'?G.ok%3:Math.min(G.ok,need()))/need()*100;
@@ -130,16 +130,16 @@ add(good?'shot':'shot back',good?'⚡':'🔥');add('dmg',good?(G.combo>1?'คอ
 if(good)document.getElementById('mh').style.width=(G.m=='e'&&G.ok%3==0?0:foeHp())+'%';else{document.getElementById('hh').style.width=G.hp/3*100+'%';s.classList.add('hit')}}
 function cut(){if(G.done||G.used)return;G.used=1;[...document.querySelectorAll('.ans button')].filter((b,k)=>G.opts[k]!==G.a).slice(0,2).forEach(b=>b.disabled=true);document.querySelector('.skill').remove()}
 function chapter(i){const c=CH[i];view(`${btn('← กลับ',`back(${i})`)}<h2>${c[1]} ${c[2]}</h2>${c[3].map((t,j)=>`<div class="card"><b>${t[0]}</b><div class="row">${[0,1].map(l=>btn(`${l?'🔥 ยาก':'🌱 ง่าย'} ${'⭐'.repeat(best[`s${i}.${j}.${l}`]||0)}`,`start('s',${i},${j},${l})`)).join('')}</div></div>`).join('')}
-<div class="card"><b>👾 บททดสอบ: สู้บอส</b><p>10 ข้อ ไม่มีสูตรให้ดู ตอบถูก 7 ข้อขึ้นไปจึงชนะ</p>${btn('⚔️ เข้าสู้บอส',`start('b',${i})`,'go')}</div>`)}
+<div class="card"><b>👾 บททดสอบ: สู้บอส</b><p>10 ข้อ ไม่มีสูตรให้ดู ตอบถูก 7 ข้อขึ้นไปจึงชนะ</p>${btn('⚔️ เข้าสู้บอส',`start('b',${i})`,'go')}</div><div class="card"><b>♾️ Endless ของบทนี้</b><p>สุ่มโจทย์ไม่รู้จบ ง่ายไปยาก หัวใจ 3 ดวง สถิติ: ${best['e'+i]||0} แต้ม</p>${btn('▶️ เริ่ม Endless',`start('e',${i})`,'go')}</div>`)}
 function start(m,i,j,l){G={m,i,j,l,n:0,ok:0,hp:3,score:0,combo:0};next()}
 function next(){const{m}=G;if(m=='s'&&(G.n==5||!G.hp)||m=='b'&&G.n==10||m=='e'&&!G.hp)return end();
-let i=G.i,j=G.j,l=G.l;if(m!='s'){if(m=='e')i=R(0,CH.length-1);j=R(0,CH[i][3].length-1);l=m=='b'?+(G.n>=5):+(Math.random()<Math.min(.8,G.n/15))}
+let i=G.i,j=G.j,l=G.l;if(m!='s'){if(m=='e'&&G.i==null)i=R(0,CH.length-1);j=R(0,CH[i][3].length-1);l=m=='b'?+(G.n>=5):+(Math.random()<Math.min(.8,G.n/15))}
 const t=CH[i][3][j],[q,a,sol,pool]=t[2+l](),ans=typeof a=='number'?N(a):a,set=new Set([ans]);
 const alt=pool?[...pool]:[a+1,a-1,a*2,N(a/2),a+10,a-10,a+2,a+5].map(N).filter(x=>a<0||x>0);
 while(set.size<4&&alt.length)set.add(alt.splice(R(0,alt.length-1),1)[0]);
 for(let k=3;set.size<4;k++)set.add(typeof a=='number'?N(a+k):k+'/'+(k+4));
 G.opts=[...set].sort(()=>Math.random()-.5);G.a=ans;G.sol=sol;G.l2=l;G.done=0;G.n++;
-view(`<div class="row">${btn('✕ ออก',m=='e'?'home()':`chapter(${G.i})`)}<span>${m=='b'?`ข้อ ${G.n}/10`:'❤️'.repeat(G.hp)+(m=='s'?` ข้อ ${G.n}/5`:` ${G.score} แต้ม`)}</span><span>${G.combo>1?'🔥 x'+G.combo:''}</span></div>
+view(`<div class="row">${btn('✕ ออก',m=='e'&&G.i==null?'home()':`chapter(${G.i})`)}<span>${m=='b'?`ข้อ ${G.n}/10`:'❤️'.repeat(G.hp)+(m=='s'?` ข้อ ${G.n}/5`:` ${G.score} แต้ม`)}</span><span>${G.combo>1?'🔥 x'+G.combo:''}</span></div>
 ${scene(i)}${m=='e'?'<div class="bar"><i id="tm" style="width:100%"></i></div>':''}
 <div class="card"><small>${CH[i][2]}: ${t[0]} (${l?'ยาก':'ง่าย'})</small>${m!='b'?`<div class="spell">📜 ${t[1]}</div>`:''}<div class="q">${q}</div>
 <div class="grid ans">${G.opts.map((o,k)=>btn(o,`pick(${k})`)).join('')}</div>${m!='b'&&!G.used?btn('🔮 สกิลตัด 2 ตัวเลือก (ใช้ได้ครั้งเดียว)','cut()','skill'):''}<div id="fb" aria-live="polite"></div></div>`);
@@ -151,8 +151,8 @@ document.getElementById('fb').innerHTML=`<p><b>${good?'💥 โจมตีโ�
 function end(){const{m,i,j,l,ok,score}=G;let msg,again;save('xp',(best.xp||0)+score);
 if(m=='s'){const st=ok==5?3:ok>=4?2:ok>=3?1:0;save(`s${i}.${j}.${l}`,st);msg=`<div class="foe">${'⭐'.repeat(st)||'🌑'}</div><h2>${st?'ผ่านด่าน!':'ยังไม่ผ่าน ลองอีกรอบ'}</h2><p>ถูก ${ok} จาก ${G.n} ข้อ</p>`;again=`start('s',${i},${j},${l})`}
 else if(m=='b'){save('b'+i,ok);msg=`<div class="foe">${ok>=7?'🏆':'👾'}</div><h2>${ok>=7?'ปราบบอสสำเร็จ!':'บอสยังรอด'}</h2><p>ถูก ${ok}/10 ข้อ</p>`;again=`start('b',${i})`}
-else{save('e',score);msg=`<div class="foe">🚀</div><h2>จบการเดินทาง: ${score} แต้ม</h2><p>ถูก ${ok} ข้อ สถิติสูงสุด ${best.e} แต้ม</p>`;again=`start('e')`}
-view(`<div class="card" style="text-align:center">${msg}<div class="row" style="justify-content:center">${btn('เล่นอีกครั้ง',again,'go')}${btn('กลับ',m=='e'?'home()':`chapter(${i})`)}</div></div>`)}
+else{const ck=i==null?'e':'e'+i;save(ck,score);msg=`<div class="foe">🚀</div><h2>จบการเดินทาง: ${score} แต้ม</h2><p>ถูก ${ok} ข้อ สถิติสูงสุด ${best[ck]} แต้ม</p>`;again=`start('e',${i==null?'null':i})`}
+view(`<div class="card" style="text-align:center">${msg}<div class="row" style="justify-content:center">${btn('เล่นอีกครั้ง',again,'go')}${btn('กลับ',m=='e'&&i==null?'home()':`chapter(${i})`)}</div></div>`)}
 onkeydown=e=>{if(G&&!G.done&&e.key>='1'&&e.key<='4')pick(e.key-1)};
 const sh=a=>[...a].sort(()=>Math.random()-.5),g=(c,t)=>l=>CH[c][3][t][2+l]();
 const TRI=[[3,4,5],[6,8,10],[5,12,13],[8,15,17]];
@@ -223,7 +223,19 @@ CH.push(['ค','🪙','ความน่าจะเป็น',[t5[1],w('กฎ
 const CAT=[['ส่วนที่ 1: สาระจำนวนและพีชคณิต','🔢',[0,13,14,1,2,3,15,16,4]],['ส่วนที่ 2: สาระการวัดและเรขาคณิต','📐',[17,18]],['ส่วนที่ 3: สาระสถิติและความน่าจะเป็น','🎲',[19,20,5,21]],['ส่วนที่ 4: สาระแคลคูลัส','♾️',[6]]];
 const catNodes=()=>CAT.map((k,n)=>`<div class="node"><button class="planet" aria-label="${k[0]}" onclick="category(${n})">${k[1]}</button><span>${k[0]}<br><small>${k[2].length} โหมดย่อย</small></span></div>`).join('');
 function category(n){const k=CAT[n];G=null;view(`${btn('← หมวดคณิต',"home('ค')")}<h2>${k[1]} ${k[0]}</h2><p>เลือกโหมดย่อย</p><div class="map">${k[2].map(i=>`<div class="node"><button class="planet" aria-label="${CH[i][2]}" onclick="chapter(${i})">${CH[i][1]}</button><span>${best['b'+i]>=7?'🏆 ':''}${CH[i][2]}</span></div>`).join('')}</div>`)}
-const back=i=>CH[i][0]=='ค'?category(CAT.findIndex(k=>k[2].includes(i))):home('ฟ');
+const back=i=>CH[i][0]=='ค'?category(CAT.findIndex(k=>k[2].includes(i))):home(CH[i][0]);
+const rs=l=>{if(!l){const a=R(1,5),b=R(1,5),k=R(2,9);return[`อัตราส่วนชาย:หญิง = ${a}:${b} นักเรียนรวม ${k*(a+b)} คน มีหญิงกี่คน`,k*b,'ส่วนละ k']}const[x,y,z]=P([[60,40,48],[30,60,40],[20,30,24],[60,120,80]]);return[`ขับไป ${x} km/h กลับทางเดิม ${y} km/h ความเร็วเฉลี่ยตลอดทางกี่ km/h`,z,'2v₁v₂/(v₁+v₂)']};
+const sq=l=>{if(l){const a=R(2,5),b=R(2,5);return[`ตาราง ${a}×${b} ช่อง มีสี่เหลี่ยมมุมฉากทุกขนาดรวมกี่รูป`,C(a+1,2)*C(b+1,2),'C(a+1,2)×C(b+1,2)']}const n=R(2,6);return[`ตารางจัตุรัส ${n}×${n} ช่อง มีสี่เหลี่ยมจัตุรัสทุกขนาดรวมกี่รูป`,n*(n+1)*(2*n+1)/6,'1²+2²+…+n²']};
+const fluid=l=>{if(l){const v=R(2,9)*5;return[`วัตถุจมน้ำทั้งก้อน ปริมาตร ${v} ลิตร (น้ำ 1000 kg/m³, g=10) แรงลอยตัวกี่ N`,v*10,'1 ลิตร = 0.001 m³']}const h=R(2,9);return[`ความดันเกจที่ลึก ${h} m ใต้น้ำ (ρ=1000, g=10) กี่ kPa`,h*10,'ρgh = 10,000h Pa']};
+const eng=l=>{if(l){const w=R(2,9)*100,s=R(2,4);return[`สลิงต้องรับน้ำหนักใช้งาน ${w} N ด้วยสัมประสิทธิ์ความปลอดภัย ${s} ต้องเลือกสลิงทนได้อย่างน้อยกี่ N`,w*s,'SF = ความแข็งแรง/ภาระ']}const q=R(2,10)*100,e=P([20,25,40,50]);return[`เครื่องยนต์รับพลังงาน ${q} J ประสิทธิภาพ ${e}% ให้งานกี่ J`,q*e/100,'η × พลังงานเข้า']};
+const kn=(a,b)=>l=>{const[q,ans,...x]=P(KN.slice(a,b)).split('|');return[q,ans,'ความรู้ทั่วไปด้านวิทย์-เทคโน',x]};
+const phy=l=>{const c=P([7,8,9,10,11,12]);return P(CH[c][3])[2+l]()};
+CH.push(
+['ว','➗','ด้านตัวเลข (Numerical Reasoning)',[w('อนุกรมและแบบรูป','d = aₙ₊₁ − aₙ , r = aₙ₊₁ / aₙ',num),w('สัดส่วนและความเร็วเฉลี่ย','a:b รวม n → ส่วนละ n/(a+b) , v เฉลี่ย = 2v₁v₂/(v₁+v₂)',rs)]],
+['ว','🧊','ด้านมิติสัมพันธ์ (Diagrammatic Reasoning)',[w('ลูกบาศก์ ทิศทาง และการพับ','ลูกบาศก์ n×n×n: มุม 8 , ขอบ 12(n−2) , หน้า 6(n−2)²',spa),w('นับรูปทรงในตาราง','จัตุรัสใน n×n = Σk² , สี่เหลี่ยมมุมฉาก = C(a+1,2)C(b+1,2)',sq)]],
+['ว','⚙️','ด้านเชิงกลและฟิสิกส์ (Mechanical Reasoning)',[w('เฟือง รอก และคาน','เฟือง: ฟัน×รอบเท่ากัน , รอก F=W/n , คาน F₁d₁=F₂d₂',mech),w('ฟิสิกส์พื้นฐาน','v=u+at , F=ma , W=Fs , p=mv , v=fλ , V=IR',phy),w('ความดันและแรงลอยตัว','P = ρgh , F = ρVg',fluid)]],
+['ว','🔬','ความคิดเชิงวิทยาศาสตร์ เทคโนโลยี และวิศวกรรมศาสตร์',[w('ตัวแปรและข้อมูลการทดลอง','ตัวแปรต้น = ที่เปลี่ยน , ตาม = ที่วัด , ควบคุม = ที่คงที่',think),w('วิศวกรรมเบื้องต้น','η = งานออก / พลังงานเข้า , SF = ความแข็งแรง / ภาระ',eng)]],
+['ว','📰','ความสนใจข่าวสารความรู้ วิทย์ เทค วิศวะ',[w('วิทย์อวกาศและชีวภาพ','อ่านข่าว → จับประเด็นหลัก → ตัดตัวเลือกที่ผิด',kn(0,6)),w('เทคโนโลยีและวัสดุ','อ่านข่าว → จับประเด็นหลัก → ตัดตัวเลือกที่ผิด',kn(6,12))]]);
 let E;
 function special(){G=null;view(`${btn('← กลับ','home()')}<h2>📝 สนามสอบจำลอง</h2><p>สุ่มโจทย์ง่าย-ยาก 5 ตัวเลือก ไม่มีสูตร เฉลยเมื่อส่งข้อสอบ</p><div class="card"><b>TPAT3</b><p>70 ข้อ 100 คะแนน 180 นาที</p>${btn('เริ่มสอบ','exam(0)','go')}</div><div class="card"><b>A-Level คณิตศาสตร์ประยุกต์ 1</b><p>30 ข้อ (5 ข้อเติมตัวเลข) 90 นาที</p>${btn('เริ่มสอบ','exam(1)','go')}</div><div class="card"><b>🇹🇭 ภารกิจสถานการณ์ไทย</b><p>ระบบแต่งโจทย์ใหม่ 10 ข้อจากชีวิตจริงในไทย 20 นาที</p>${btn('เริ่มภารกิจ','exam(2)','go')}</div>`)}
 function exam(x){const phys=[7,8,9,10,11,12].flatMap(c=>[g(c,0),g(c,1)]);let plan;
